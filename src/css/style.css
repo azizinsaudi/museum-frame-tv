@@ -1,0 +1,157 @@
+/* Museum Frame - designed at 1920x1080; Tizen scales the 1080p layer to 4K. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0b0c; }
+body { font-family: "SamsungOne", "TizenSans", "Helvetica Neue", Arial, sans-serif; color: #f4efe6; -webkit-font-smoothing: antialiased; }
+
+#stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; transition: background 1.6s ease; background: #f3efe6; }
+
+.layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; transition: opacity 1.6s ease-in-out; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.layer.visible { opacity: 1; }
+
+/* paper grain for mats */
+.layer .grain { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,45,25,0.10) 100%),
+    repeating-linear-gradient(0deg, rgba(90,70,40,0.018) 0px, rgba(90,70,40,0.018) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px),
+    repeating-linear-gradient(90deg, rgba(90,70,40,0.015) 0px, rgba(90,70,40,0.015) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 4px);
+}
+
+.frame { position: relative; background: #2a211a; padding: 1.15vh;
+  box-shadow: 0 2.2vh 5vh rgba(0,0,0,0.28), 0 0.6vh 1.4vh rgba(0,0,0,0.22), inset 0 0 0 0.18vh rgba(255,235,200,0.18), inset 0 0 0 0.55vh rgba(0,0,0,0.35);
+  background-image: linear-gradient(135deg, #4a3a2a 0%, #2b211a 40%, #3a2c21 70%, #221a14 100%);
+}
+.frame .inner { position: relative; background: #fff; line-height: 0;
+  box-shadow: inset 0 0 0 0.25vh rgba(0,0,0,0.55), 0 0 0 0.2vh rgba(0,0,0,0.4);
+}
+.frame img { display: block; max-width: 78vw; max-height: 76vh; width: auto; height: auto; }
+
+/* recessed bevel around the opening of the mat */
+.layer.matted .frame .inner:before { content: ""; position: absolute; left: -1.4vh; top: -1.4vh; right: -1.4vh; bottom: -1.4vh; pointer-events: none;
+  box-shadow: inset 0 0.35vh 0.9vh rgba(0,0,0,0.22), inset 0 -0.15vh 0.3vh rgba(255,255,255,0.55);
+  border: 1.4vh solid transparent; }
+
+/* 1. Classic Gallery Mat */
+body.mat-classic #stage, body.mat-classic .layer { background-color: #f3efe6; }
+/* 2. Warm Linen Mat */
+body.mat-linen #stage, body.mat-linen .layer { background-color: #e8dfd1; }
+body.mat-linen .layer .grain { opacity: 0.9; }
+/* 3. Dark Museum Mat */
+body.mat-dark #stage, body.mat-dark .layer { background-color: #18181a; }
+body.mat-dark .layer .grain { background-image: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 60%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.45) 100%); }
+body.mat-dark .layer.matted .frame .inner:before { box-shadow: inset 0 0.35vh 1vh rgba(0,0,0,0.75); }
+body.mat-dark .frame { box-shadow: 0 2.2vh 5vh rgba(0,0,0,0.65), 0 0.6vh 1.4vh rgba(0,0,0,0.5), inset 0 0 0 0.18vh rgba(255,235,200,0.12); }
+/* 4. Modern Thin Mat */
+body.mat-thin #stage, body.mat-thin .layer { background-color: #f7f7f5; }
+body.mat-thin .layer .grain { display: none; }
+body.mat-thin .frame { padding: 0.35vh; background: #111; background-image: none; box-shadow: 0 1.2vh 3vh rgba(0,0,0,0.18); }
+body.mat-thin .layer.matted .frame .inner:before { display: none; }
+body.mat-thin .frame img { max-width: 88vw; max-height: 88vh; }
+/* 5. Full Bleed */
+body.mat-bleed #stage, body.mat-bleed .layer { background-color: #0b0b0c; }
+body.mat-bleed .layer .grain { display: none; }
+body.mat-bleed .frame { padding: 0; background: none; background-image: none; box-shadow: none; }
+body.mat-bleed .frame .inner { box-shadow: none; background: none; }
+body.mat-bleed .frame img { max-width: 100vw; max-height: 100vh; }
+body.mat-bleed .layer.land .frame, body.mat-bleed .layer.land .frame .inner { width: 100vw; height: 100vh; }
+body.mat-bleed .layer.land .frame img { width: 100vw; height: 100vh; max-width: none; max-height: none; object-fit: cover; }
+body.mat-bleed .layer.port .frame img { height: 100vh; max-height: 100vh; width: auto; box-shadow: 0 0 8vh rgba(0,0,0,0.8); }
+
+/* portrait works get a slightly wider mat feel automatically via max sizes */
+.layer.port .frame img { max-height: 78vh; max-width: 60vw; }
+body.mat-thin .layer.port .frame img { max-height: 90vh; }
+
+#warm { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; background: #ffb45a; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.6s ease; z-index: 5; }
+body.warm #warm { opacity: 0.16; }
+#dimmer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; background: #000; opacity: 0; transition: opacity 0.6s ease; z-index: 6; }
+
+/* plaque */
+#plaque { position: absolute; right: 3.2vw; bottom: 4.2vh; z-index: 10; min-width: 17vw; max-width: 26vw; padding: 1.5vh 1.4vw 1.6vh;
+  background: linear-gradient(160deg, #f6f1e6 0%, #ebe3d3 100%); color: #2b2620; text-align: center;
+  border: 0.15vh solid #cfc4ae; box-shadow: 0 0.5vh 1.6vh rgba(0,0,0,0.28), inset 0 0 0 0.35vh #f6f1e6, inset 0 0 0 0.45vh #d8cdb8;
+  opacity: 1; transition: opacity 1.2s ease; font-family: "Georgia", "Times New Roman", serif; }
+#plaque.hidden-el { opacity: 0; }
+#plaque .pl-title { font-size: 1.95vh; font-style: italic; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#plaque .pl-artist { font-size: 1.7vh; margin-top: 0.5vh; letter-spacing: 0.04em; }
+#plaque .pl-museum { font-size: 1.3vh; margin-top: 0.6vh; color: #6b6258; letter-spacing: 0.08em; text-transform: uppercase; font-family: "Helvetica Neue", Arial, sans-serif; }
+body.mat-bleed #plaque, body.mat-dark #plaque { opacity: 0.92; }
+body.hud-open #plaque { opacity: 0; }
+
+#clock { position: absolute; left: 3vw; top: 3.6vh; z-index: 10; font-size: 3.2vh; font-weight: 300; letter-spacing: 0.06em; color: rgba(40,34,28,0.62); transition: opacity 0.8s ease; font-variant-numeric: tabular-nums; }
+body.mat-dark #clock, body.mat-bleed #clock { color: rgba(255,255,255,0.7); text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.6); }
+#clock.hidden-el { opacity: 0; }
+
+#paused { position: absolute; right: 3vw; top: 3.6vh; z-index: 10; font-size: 1.8vh; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.8vh 1.1vw; border-radius: 2vh; background: rgba(20,18,16,0.55); color: #f4efe6; transition: opacity 0.5s ease; }
+#paused.hidden-el { opacity: 0; }
+
+#toast { position: absolute; left: 50%; top: 6vh; -webkit-transform: translateX(-50%); transform: translateX(-50%); z-index: 30; padding: 1.3vh 2vw; border-radius: 3vh; background: rgba(18,17,16,0.78); color: #f7f2e9; font-size: 2.3vh; letter-spacing: 0.03em; transition: opacity 0.35s ease; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.35); }
+#toast.hidden-el { opacity: 0; }
+
+#loading { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: #f3efe6; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; transition: opacity 1s ease; }
+#loading.done { opacity: 0; pointer-events: none; }
+#loading .ld-frame { width: 12vh; height: 9vh; border: 0.7vh solid #3a2c21; box-shadow: inset 0 0 0 1.4vh #f3efe6, inset 0 0 0 1.6vh #cfc4ae; }
+#loading .ld-text { margin-top: 3vh; font-family: Georgia, serif; font-size: 3vh; letter-spacing: 0.18em; text-transform: uppercase; color: #4a4036; }
+
+/* HUD */
+#hud { position: absolute; left: 3vw; right: 3vw; bottom: 3.5vh; z-index: 20; padding: 2.6vh 2.2vw 1.8vh; border-radius: 2.2vh;
+  background: rgba(16,15,14,0.82); color: #f5f0e8; box-shadow: 0 1.5vh 5vh rgba(0,0,0,0.5), inset 0 0 0 0.12vh rgba(255,255,255,0.08);
+  transition: opacity 0.35s ease, -webkit-transform 0.35s ease; transition: opacity 0.35s ease, transform 0.35s ease; }
+#hud.hidden-el { opacity: 0; -webkit-transform: translateY(3vh); transform: translateY(3vh); pointer-events: none; }
+.hud-info { margin-bottom: 2vh; }
+.hud-kicker { font-size: 1.55vh; letter-spacing: 0.16em; text-transform: uppercase; color: #c9b48a; }
+.hud-title { font-family: Georgia, serif; font-size: 3.4vh; margin-top: 0.6vh; }
+.hud-artist { font-size: 2.1vh; color: #e3dccd; margin-top: 0.3vh; }
+.hud-museum { font-size: 1.7vh; color: #a9a194; margin-top: 0.3vh; }
+.hud-controls { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.hud-btn { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin: 0.5vh 0.7vw 0.5vh 0; padding: 1vh 1.1vw; min-width: 8vw; border-radius: 1.2vh; background: rgba(255,255,255,0.07); text-align: center; border: 0.25vh solid transparent; transition: background 0.15s ease, border-color 0.15s ease; }
+.hud-btn .hb-label { display: block; font-size: 1.35vh; letter-spacing: 0.14em; text-transform: uppercase; color: #a9a194; }
+.hud-btn .hb-value { display: block; font-size: 2.05vh; margin-top: 0.35vh; color: #f7f2e9; white-space: nowrap; }
+.hud-btn.focused { background: rgba(214,184,122,0.22); border-color: #d6b87a; box-shadow: 0 0 2vh rgba(214,184,122,0.35); }
+.hud-btn.focused .hb-label { color: #e8d3a6; }
+.hud-help { margin-top: 1.4vh; font-size: 1.45vh; color: #8f887c; letter-spacing: 0.06em; }
+
+/* ---------- Dark Mode: deep matte black surround for dark rooms ---------- */
+body.dark, body.dark #stage, body.dark .layer,
+body.dark.mat-classic #stage, body.dark.mat-classic .layer,
+body.dark.mat-linen #stage, body.dark.mat-linen .layer,
+body.dark.mat-dark #stage, body.dark.mat-dark .layer,
+body.dark.mat-thin #stage, body.dark.mat-thin .layer,
+body.dark.mat-bleed #stage, body.dark.mat-bleed .layer { background-color: #000; }
+body.dark #loading { background: #000; }
+body.dark #loading .ld-frame { border-color: #2a2a2c; box-shadow: inset 0 0 0 1.4vh #000, inset 0 0 0 1.6vh #3a3a3d; }
+body.dark #loading .ld-text { color: #8a8a8e; }
+
+/* faint texture instead of bright paper grain */
+body.dark .layer .grain { display: block; opacity: 1;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0) 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.010) 0px, rgba(255,255,255,0.010) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 4px);
+}
+
+/* frames: keep each style's character, lower the glare, dark bevel around the painting */
+body.dark .frame { box-shadow: 0 2.2vh 5vh rgba(0,0,0,0.9), 0 0.6vh 1.4vh rgba(0,0,0,0.8), inset 0 0 0 0.18vh rgba(255,235,200,0.10), inset 0 0 0 0.55vh rgba(0,0,0,0.6); }
+body.dark .frame .inner { background: #0a0a0a; box-shadow: inset 0 0 0 0.25vh rgba(0,0,0,0.9), 0 0 0 0.2vh rgba(0,0,0,0.8); }
+body.dark .layer.matted .frame .inner:before {
+  box-shadow: inset 0 0.35vh 0.9vh rgba(0,0,0,0.85), inset 0 -0.15vh 0.3vh rgba(255,255,255,0.06);
+}
+
+/* Classic Gallery / Warm Linen / Dark Museum: softened dark wood frame, black surround */
+body.dark.mat-classic .frame, body.dark.mat-linen .frame, body.dark.mat-dark .frame {
+  background-image: linear-gradient(135deg, #2e251d 0%, #1b1510 40%, #261d16 70%, #120e0b 100%);
+}
+
+/* Modern Thin: charcoal hairline frame, no bevel */
+body.dark.mat-thin .layer .grain { display: none; }
+body.dark.mat-thin .frame { background: #161616; background-image: none; box-shadow: 0 1.2vh 3vh rgba(0,0,0,0.9), inset 0 0 0 0.12vh rgba(255,255,255,0.07); }
+body.dark.mat-thin .layer.matted .frame .inner:before { display: none; }
+
+/* Full Bleed: unchanged edges */
+body.dark.mat-bleed .layer .grain { display: none; }
+body.dark.mat-bleed .frame .inner { background: none; box-shadow: none; }
+
+/* overlays: stay legible but low-glare */
+body.dark #clock { color: rgba(255,255,255,0.45); text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.6); }
+body.dark #plaque { background: linear-gradient(160deg, #1c1c1e 0%, #141416 100%); color: #cfc9bf;
+  border-color: #2c2c2f; box-shadow: 0 0.5vh 1.6vh rgba(0,0,0,0.7), inset 0 0 0 0.35vh #1c1c1e, inset 0 0 0 0.45vh #2a2a2d; }
+body.dark #plaque .pl-museum { color: #8a847a; }

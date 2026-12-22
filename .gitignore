@@ -1,0 +1,18 @@
+# Build output (published as a GitHub Release asset instead)
+*.wgt
+*.zip
+
+# Samsung signing material - never commit
+*.p12
+*.pwd
+author-signature.xml
+signature1.xml
+.manifest.tmp
+certificates/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
